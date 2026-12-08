@@ -1,0 +1,21 @@
+---
+- name: Install packages
+  hosts: dev,test,prod
+  tasks:
+  - name: install php and mariadb
+    dnf:
+      name:
+      - php
+      - mariadb
+      state: present
+- name: install dev tools
+  hosts: dev
+  tasks:
+  - name: install dev tools
+    dnf:
+      name: '@RPM Development Tools'
+      state: latest
+  - name: update all packages
+    dnf:
+      name: "*"
+      state: latest   
