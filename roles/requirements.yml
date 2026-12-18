@@ -1,4 +1,0 @@
-- src: http://classroom/materials/haproxy.tar.gz 
-  name: balancer
-- src: http://classroom/materials/phpinfo.tar.gz 
-  name: phpinfo

@@ -1,5 +1,0 @@
----
-- name: Add apache role
-  hosts: webservers
-  roles:
-  - apache
