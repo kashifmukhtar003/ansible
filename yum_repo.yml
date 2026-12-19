@@ -1,0 +1,22 @@
+---
+- name: Add Repositories
+  hosts: all
+  tasks:
+  - name: Add Base Repo 
+    ansible.builtin.yum_repository:
+      name: EX294_BASE
+      file: EX294_BASE
+      description: 'EX294 base software'
+      baseurl: http://classroom.example.local/rhel10/BaseOS
+      enabled: true
+      gpgkey: http://classroom.example.local/rhel10/RPM-GPG-KEY-redhat-release
+      gpgcheck: true
+  - name: Add AppStream Repo 
+    ansible.builtin.yum_repository:
+      name: EX294_BASE
+      file: EX294_BASE
+      description: 'EX294 base software'
+      baseurl: http://classroom.example.local/rhel10/AppStream 
+      enabled: true
+      gpgkey: http://classroom.example.local/rhel10/RPM-GPG-KEY-redhat-release
+      gpgcheck: true
