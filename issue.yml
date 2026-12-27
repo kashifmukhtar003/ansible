@@ -1,22 +1,21 @@
 ---
-- name: Add content dev
-  hosts: dev
+- name: Modify /etc/issue file content
+  hosts: all
   tasks:
-  - name: Add content in dev
+  - name: Update content for dev
     ansible.builtin.copy:
-      dest: /etc/issue
       content: 'Development'
-- name: Add content test
-  hosts: test
-  tasks:
-  - name: Add content in test
-    ansible.builtin.copy:
       dest: /etc/issue
+    when: inventory_hostname in groups.dev
+
+  - name: Update content for test
+    ansible.builtin.copy:
       content: 'Test'
-- name: Add content dev
-  hosts: prod
-  tasks:
-  - name: Add content in prod
-    ansible.builtin.copy:
       dest: /etc/issue
+    when: inventory_hostname in groups.test
+
+  - name: Update content for prod
+    ansible.builtin.copy:
       content: 'Production'
+      dest: /etc/issue
+    when: inventory_hostname in groups.prod
