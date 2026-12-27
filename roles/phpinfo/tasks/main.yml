@@ -1,0 +1,32 @@
+---
+- name: Install httpd and php
+  dnf:
+    name:
+      - httpd
+      - php
+    state: present
+
+- name: Start and enable firewalld
+  systemd:
+    name: firewalld
+    state: started
+    enabled: yes
+
+- name: Enable firewalld rule for http
+  ansible.posix.firewalld:
+    service: http
+    state: enabled
+    permanent: yes
+    immediate: yes
+
+- name: Deploy hello.php template
+  template:
+    src: hello.php.j2
+    dest: /var/www/html/hello.php
+  notify: Restart httpd
+
+- name: Start and enable httpd
+  systemd:
+    name: httpd
+    state: started
+    enabled: yes

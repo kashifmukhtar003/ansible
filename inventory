@@ -1,0 +1,12 @@
+server06
+[dev]
+server01
+[test]
+server02
+[prod]
+server03
+server04
+[balancers]
+server05
+[webservers:children]
+prod

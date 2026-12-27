@@ -1,0 +1,9 @@
+---
+- name: Example with single pool
+  hosts: all
+  vars:
+    timesync_ntp_servers:
+      - hostname: classroom.example.local
+        iburst: true
+  roles:
+    - redhat.rhel_system_roles.timesync

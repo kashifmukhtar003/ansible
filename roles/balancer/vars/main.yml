@@ -1,0 +1,16 @@
+---
+firewall_rules:
+  # Allow 80/tcp connections
+  - port: 8080/tcp
+  # Allow http requests from the load_balancer.
+  - zone: public
+    service: http
+    source: "192.168.43.126"
+haproxy_appservers:
+- name: server03.example.local
+  ip: 192.168.43.124
+  backend_port: 80
+- name: server04.example.local
+  ip: 192.168.43.125
+  backend_port: 80
+

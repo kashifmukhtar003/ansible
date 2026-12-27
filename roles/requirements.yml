@@ -1,0 +1,6 @@
+---
+roles:
+- name: balancer
+  src: http://classroom.example.local/materials/roles/haproxy.tar.gz
+- name: phpinfo
+  src: http://classroom.example.local/materials/roles/phpinfo.tar.gz

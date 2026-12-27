@@ -1,0 +1,39 @@
+---
+- name: Create webcontent directory
+  hosts: dev
+  tasks:
+  - name: Add webdev group
+    ansible.builtin.group:
+      name: webdev
+      state: present
+  - name: Create directory
+    ansible.builtin.file:
+      path: /webdev
+      state: directory
+      owner: root
+      group: webdev
+      mode: 2775
+  - name: Create symlink
+    ansible.builtin.file:
+      src: /webdev
+      dest: /var/www/html/webdev
+      state: link
+  - name: Create index 
+    ansible.builtin.copy:
+      dest: /webdev/index.html
+      content: 'Development'
+  - name: Add http in firewall
+    ansible.posix.firewalld:
+      service: http
+      permanent: true
+      immediate: true
+      state: enabled
+  - name: Add selinux context
+    community.general.sefcontext:
+      target: '/webdev(/.*)?'
+      setype: httpd_sys_content_t
+      state: present
+  - name: Restore default context
+    ansible.builtin.command: restorecon -Rv /webdev
+
+

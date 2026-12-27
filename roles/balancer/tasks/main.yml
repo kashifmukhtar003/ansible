@@ -1,0 +1,27 @@
+---
+# haproxy/tasks/main.yml
+- name: Install haproxy
+  yum:
+    name: haproxy
+    state: present
+- name: Start and enable firewalld
+  systemd:
+    name: firewalld
+    state: started
+    enabled: yes
+- name: Enable firewalld rule for http
+  ansible.posix.firewalld:
+    service: http
+    state: enabled
+    permanent: yes
+    immediate: yes      
+- name: Configure haproxy
+  template:
+    src: haproxy.cfg.j2
+    dest: /etc/haproxy/haproxy.cfg
+  notify: Restart haproxy
+- name: Start haproxy
+  service:
+    name: haproxy
+    state: started
+    enabled: yes

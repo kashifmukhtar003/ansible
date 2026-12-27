@@ -1,0 +1,9 @@
+---
+- name: Add balacer role
+  hosts: balancers
+  roles:
+  - balancer
+- name: Add phpinfo role
+  hosts: webservers
+  roles:
+  - phpinfo

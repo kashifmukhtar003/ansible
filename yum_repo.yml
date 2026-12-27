@@ -1,0 +1,27 @@
+---
+- name: Setup Repository
+  hosts: all
+  tasks:
+  - name: import key
+    ansible.builtin.rpm_key:
+      state: present
+      key: http://classroom.example.local/rhel10/RPM-GPG-KEY-redhat-release
+  - name:  Add base repos
+    ansible.builtin.yum_repository:
+      name:  EX294_BASE
+      file: EX294_BASE
+      description: EX294 base software
+      baseurl: http://classroom.example.local/rhel10/BaseOS
+      enabled: yes
+      gpgkey: http://classroom.example.local/rhel10/RPM-GPG-KEY-redhat-release
+      gpgcheck: yes
+  - name: Add stream repos
+    ansible.builtin.yum_repository:
+      name:  EX294_APP
+      file: EX294_BAPP
+      description: EX294 stream  software
+      baseurl: http://classroom.example.local/rhel10/AppStream
+      enabled: yes
+      gpgkey: http://classroom.example.local/rhel10/RPM-GPG-KEY-redhat-release
+      gpgcheck: yes
+

@@ -1,0 +1,10 @@
+---
+- name: Add Cron
+  hosts: dev
+  tasks:
+  - name: Add cron
+    ansible.builtin.cron:
+      name: Run Logger
+      minute: "*/2"
+      user: devops
+      job: "logger 'EX294 in progress'"

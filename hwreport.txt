@@ -1,0 +1,7 @@
+# Hardware report
+INVENTORY_HOSTNAME=hostname
+MEMORY=memory_in_mb
+BIOS_VERSION=biosversion
+DISK_SIZE=disk_nvme0n1_size
+DISK_SIZE=disk_nvme0n2_size
+

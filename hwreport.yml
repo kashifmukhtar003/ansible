@@ -1,0 +1,25 @@
+---
+- name: Download hardware report
+  hosts: localhost
+  tasks:
+  - name: Get hwreport.empty
+    ansible.builtin.get_url:
+      url: http://classroom.example.local/materials/hwreport.empty
+      dest: /home/devops/ansible/hwreport.txt
+- name: Add Harwarre info
+  hosts: all
+  tasks:
+  - name: Let get info
+    ansible.builtin.copy:
+      dest: /root/hwreport.txt
+      owner: root
+      group: root
+      mode: '0644'
+      content: |
+         INVENTORY_HOSTNAME={{ ansible_hostname | default('NONE', true) }}
+         MEMORY={{ ansible_memtotal_mb | default('NONE', true) }}
+         BIOS_VERSION={{ ansible_bios_version | default('NONE', true) }}
+         DISK_SIZE={{ ansible_devices.nvme0n1.size | default('NONE', true) }}
+         DISK_SIZE={{ ansible_devices.nvme0n2.size | default('NONE', true) }}
+
+

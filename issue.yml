@@ -1,0 +1,22 @@
+---
+- name: Add content dev
+  hosts: dev
+  tasks:
+  - name: Add content in dev
+    ansible.builtin.copy:
+      dest: /etc/issue
+      content: 'Development'
+- name: Add content test
+  hosts: test
+  tasks:
+  - name: Add content in test
+    ansible.builtin.copy:
+      dest: /etc/issue
+      content: 'Test'
+- name: Add content dev
+  hosts: prod
+  tasks:
+  - name: Add content in prod
+    ansible.builtin.copy:
+      dest: /etc/issue
+      content: 'Production'
